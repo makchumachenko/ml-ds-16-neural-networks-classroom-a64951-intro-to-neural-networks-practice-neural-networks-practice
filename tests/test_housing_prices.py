@@ -1,5 +1,6 @@
 import unittest
 import numpy as np
+import torch
 from src.housing_prices import (load_data, preprocess_data, build_model, train_model, predict_house_price)
 
 class TestHousePriceModel(unittest.TestCase):
@@ -25,7 +26,8 @@ class TestHousePriceModel(unittest.TestCase):
 
     def test_build_model(self):
         """Test model structure."""
-        self.assertEqual(self.model.output_shape, (None, 1), "Output layer should have 1 neuron for regression.")
+        output = self.model(torch.zeros((1, self.X_train.shape[1])))
+        self.assertEqual(tuple(output.shape), (1, 1), "Output layer should have 1 neuron for regression.")
 
     def test_price_prediction(self):
         """Test house price prediction."""

@@ -1,8 +1,7 @@
 import numpy as np
-import tensorflow as tf
+import torch
 import matplotlib.pyplot as plt
-from tensorflow import keras
-from tensorflow.keras import layers
+from torch import nn
 
 def true_function(x):
     return np.sin(x) + 0.1 * x**2
@@ -27,7 +26,7 @@ def build_model():
     Builds and returns a neural network model.
     
     Returns:
-    model (keras.Model): Neural network model.
+    model (torch.nn.Module): Neural network model.
     """
     # ...write your code here...
     return model
@@ -37,14 +36,14 @@ def train_model(model, x_train, y_train, epochs=100, batch_size=32):
     Trains the model on the training data.
     
     Parameters:
-    model (keras.Model): Neural network model.
+    model (torch.nn.Module): Neural network model.
     x_train (np.ndarray): Input training data.
     y_train (np.ndarray): Output training data.
     epochs (int): Number of training epochs.
     batch_size (int): Batch size for training.
 
     Returns:
-    history: Training history.
+    history (list[float]): Training loss for each epoch.
     """
     # ...write your code here...
     return history
@@ -54,7 +53,7 @@ def evaluate_model(model, x_test):
     Evaluates the model on the test data
     
     Parameters:
-    model (keras.Model): Trained neural network model.
+    model (torch.nn.Module): Trained neural network model.
     x_test (np.ndarray): Input test data.
 
     Returns:
@@ -80,7 +79,7 @@ def predict(model, x_new):
     Predicts the value of a new point.
     
     Parameters:
-    model (keras.Model): Trained neural network model.
+    model (torch.nn.Module): Trained neural network model.
     x_new (float): New input value.
 
     Returns:

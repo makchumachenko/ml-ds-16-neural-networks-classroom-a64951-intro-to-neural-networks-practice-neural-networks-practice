@@ -1,25 +1,26 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Dense, Dropout
+import torch
+from torch import nn
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.datasets import fetch_california_housing
 
 def load_data():
     """
-    Loads and returns the California housing dataset as a Pandas DataFrame.
+    Load and return the California housing dataset as a Pandas DataFrame.
     
     Returns:
     df (pd.DataFrame): California housing dataset.
     """
-    # ...write your code here...
+    df = fetch_california_housing(as_frame=True).frame
+    df = df.rename(columns={"MedHouseVal": "Price"})
     return df
 
 def preprocess_data(df):
     """
-    Splits and preprocesses the data: handles missing values and scales numerical features.
+    Split and preprocess the data, handling missing values and scaling features.
     
     Parameters:
     df (pd.DataFrame): California housing dataset.
@@ -46,23 +47,23 @@ def preprocess_data(df):
 
 def build_model(input_shape):
     """
-    Builds and returns a compiled neural network model.
+    Build and return a PyTorch neural network model.
     
     Parameters:
     input_shape (int): Number of features.
 
     Returns:
-    model (Sequential): Compiled neural network model.
+    model (torch.nn.Module): Neural network model.
     """
     # ...write your code here...
     return model
 
 def train_model(model, X_train, y_train, X_test, y_test, epochs=50, batch_size=32):
     """
-    Trains the model and returns the training history.
+    Train the model and return per-epoch training and validation losses.
     
     Parameters:
-    model (Sequential): Compiled neural network model.
+    model (torch.nn.Module): Neural network model.
     X_train (np.ndarray): Scaled training features.
     y_train (np.ndarray): Training target variable.
     X_test (np.ndarray): Scaled test features.
@@ -71,7 +72,7 @@ def train_model(model, X_train, y_train, X_test, y_test, epochs=50, batch_size=3
     batch_size (int): Batch size for training.
 
     Returns:
-    history: Training history.
+    history (dict): Training and validation loss values by epoch.
     """
     # ...write your code here...
     return history
@@ -81,7 +82,7 @@ def evaluate_model(model, X_test, y_test):
     Evaluates the model and returns the test loss and MAE.
 
     Parameters:
-    model (Sequential): Trained neural network model.
+    model (torch.nn.Module): Trained neural network model.
     X_test (np.ndarray): Scaled test features.
     y_test (np.ndarray): Test target variable.
 
@@ -95,8 +96,8 @@ def evaluate_model(model, X_test, y_test):
 def plot_loss(history):
     """Plots the training and validation loss curves."""
     plt.figure(figsize=(12, 5))
-    plt.plot(history.history['loss'], label='Train Loss')
-    plt.plot(history.history['val_loss'], label='Validation Loss')
+    plt.plot(history['loss'], label='Train Loss')
+    plt.plot(history['val_loss'], label='Validation Loss')
     plt.xlabel('Epochs')
     plt.ylabel('MSE Loss')
     plt.legend()
@@ -117,7 +118,7 @@ def predict_house_price(model, house_features, scaler):
     Predicts the price of a single house.
     
     Parameters:
-    model (Sequential): Trained neural network model.
+    model (torch.nn.Module): Trained neural network model.
     house_features (list): List of house features (same order as training data).
     scaler: Scaler object used for data preprocessing.
    
@@ -140,25 +141,25 @@ if __name__ == "__main__":
     # Step 1: Load data
     df = load_data()
 
-    # Step 2: Preprocess data
-    X_train, X_test, y_train, y_test, scaler = preprocess_data(df)
+    # # Step 2: Preprocess data
+    # X_train, X_test, y_train, y_test, scaler = preprocess_data(df)
 
-    # Step 3: Build and train the model
-    model = build_model(X_train.shape[1])
-    history = train_model(model, X_train, y_train, X_test, y_test)
+    # # Step 3: Build and train the model
+    # model = build_model(X_train.shape[1])
+    # history = train_model(model, X_train, y_train, X_test, y_test)
     
-    # Step 4: Evaluate the model
-    loss, mae = evaluate_model(model, X_test, y_test)
-    print(f"Test Mean Absolute Error: {mae:.2f}")
+    # # Step 4: Evaluate the model
+    # loss, mae = evaluate_model(model, X_test, y_test)
+    # print(f"Test Mean Absolute Error: {mae:.2f}")
 
-    # Step 5: Plot loss and predictions
-    plot_loss(history)
-    y_pred = model.predict(X_test)
-    plot_predictions(y_test, y_pred)
+    # # Step 5: Plot loss and predictions
+    # plot_loss(history)
+    # y_pred = model(torch.as_tensor(X_test, dtype=torch.float32)).detach().numpy()
+    # plot_predictions(y_test, y_pred)
 
-    # Example new house features (same order as dataset)
-    new_house = [8.32, 41.0, 6.984127, 1.02381, 322.0, 2.555556, 37.88, -122.23]  # Example house data
+    # # Example new house features (same order as dataset)
+    # new_house = [8.32, 41.0, 6.984127, 1.02381, 322.0, 2.555556, 37.88, -122.23]  # Example house data
 
-    # Step 6: Predict the house price
-    predicted_price = predict_house_price(model, new_house, scaler)
-    print(f"Predicted House Price: ${predicted_price * 100000:.2f}")  # Scale back to a realistic price
+    # # Step 6: Predict the house price
+    # predicted_price = predict_house_price(model, new_house, scaler)
+    # print(f"Predicted House Price: ${predicted_price * 100000:.2f}")  # Scale back to a realistic price

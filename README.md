@@ -3,7 +3,7 @@
 ## Task 1. Forecasting Function Value at a Given Point
 
 ### Task Description:
-Develop and train neural network using TensorFlow/Keras to approximate the function: 
+Develop and train neural network using PyTorch to approximate the function:
 
 `𝑓(𝑥) = sin(x) + 0.1 x²`
 
@@ -48,7 +48,7 @@ After training, the model should be able to predict `𝑓(𝑥)` for any given `
 ## Task 2. Predicting House Prices
 
 ### Objective:
-Train a neural network to predict house prices based on various input features using TensorFlow/Keras.
+Train a neural network to predict house prices based on various input features using PyTorch.
 
 ### Task Description:
 You are given a dataset containing information about different houses, including their features (e.g., size, number of bedrooms, location) and their actual prices. Your task is to:
@@ -74,7 +74,7 @@ Encode categorical variables (one-hot encoding or label encoding).
 Split the dataset into training and test sets. 
 
 **3. Build the Neural Network** 
-- Use TensorFlow/Keras to create a regression model.
+- Use PyTorch to create a regression model.
 - Suggested architecture:
   - Input layer: Accepts all features.
   - Hidden layers: Use at least two fully connected (Dense) layers with activation functions (ReLU).

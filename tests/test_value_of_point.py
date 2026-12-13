@@ -1,4 +1,5 @@
 import unittest
+import torch
 from src.value_of_point import (generate_training_data, build_model, train_model, predict)
 
 # Unit Tests
@@ -18,7 +19,8 @@ class TestPointValueModel(unittest.TestCase):
     
     def test_model_structure(self):
         """Test the model architecture."""
-        self.assertEqual(self.model.input_shape, (None, 1), "Model input shape should be (None, 1).")
+        output = self.model(torch.zeros((1, 1)))
+        self.assertEqual(tuple(output.shape), (1, 1), "Model should accept one input and return one output.")
     
     def test_prediction_value_of_5(self):
         """Test prediction for x=5."""
