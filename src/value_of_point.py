@@ -42,7 +42,7 @@ def build_model():
     )
     return model
 
-def train_model(model, x_train, y_train, epochs=500, batch_size=32):
+def train_model(model, x_train, y_train, epochs=300, batch_size=32):
     """
     Trains the model on the training data.
     
