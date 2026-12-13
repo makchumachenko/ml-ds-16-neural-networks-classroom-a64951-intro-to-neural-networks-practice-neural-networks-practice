@@ -68,7 +68,7 @@ def build_model(input_shape):
     )
     return model
 
-def train_model(model, X_train, y_train, X_test, y_test, epochs=50, batch_size=32):
+def train_model(model, X_train, y_train, epochs=50, batch_size=32):
     """
     Train the model and return per-epoch training and validation losses.
     
@@ -109,7 +109,7 @@ def train_model(model, X_train, y_train, X_test, y_test, epochs=50, batch_size=3
         "val_loss": []
     }
 
-    for epoch in range(100):
+    for epoch in range(epochs):
 
         model.train()
 
@@ -232,7 +232,7 @@ if __name__ == "__main__":
 
     # Step 3: Build and train the model
     model = build_model(X_train.shape[1])
-    history = train_model(model, X_train, y_train, X_test, y_test)
+    history = train_model(model, X_train, y_train)
     
     # Step 4: Evaluate the model
     loss, mae = evaluate_model(model, X_test, y_test)

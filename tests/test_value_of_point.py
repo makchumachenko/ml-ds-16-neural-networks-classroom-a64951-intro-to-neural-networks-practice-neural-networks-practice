@@ -8,6 +8,7 @@ class TestPointValueModel(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.x_train, cls.y_train = generate_training_data()
+        torch.manual_seed(42)
         cls.model = build_model()
         train_model(cls.model, cls.x_train, cls.y_train)
     

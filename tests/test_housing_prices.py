@@ -10,7 +10,7 @@ class TestHousePriceModel(unittest.TestCase):
         cls.df = load_data()
         cls.X_train, cls.X_test, cls.y_train, cls.y_test, cls.scaler = preprocess_data(cls.df)
         cls.model = build_model(cls.X_train.shape[1])
-        cls.history = train_model(cls.model, cls.X_train, cls.y_train, cls.X_test, cls.y_test)
+        cls.history = train_model(cls.model, cls.X_train, cls.y_train)
 
     def test_load_data(self):
         """Test if dataset is loaded correctly."""
